@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claude-skills.local/om-comps-search/schema.json",
+  "title": "OM Comparables Data Schema",
+  "description": "Schema for commercial real estate comparable properties extracted from Offering Memoranda",
+  "type": "object",
+  "properties": {
+    "comparable_properties": {
+      "type": "array",
+      "description": "Array of comparable properties extracted from OM documents",
+      "items": {
+        "type": "object",
+        "properties": {
+          "property_name": {
+            "type": "string",
+            "description": "Name of the comparable property"
+          },
+          "full_address": {
+            "type": "string",
+            "description": "Complete address as a single string (e.g., '123 Main St, Austin, TX 78701')"
+          },
+          "basic_info": {
+            "type": "object",
+            "description": "Core property information",
+            "properties": {
+              "property_type": {
+                "type": "string",
+                "description": "Type of property (e.g., 'Multifamily', 'Office', 'Retail', 'Industrial')"
+              },
+              "total_units": {
+                "type": ["integer", "null"],
+                "description": "Total number of units/spaces"
+              },
+              "total_square_feet": {
+                "type": ["number", "null"],
+                "description": "Total square footage"
+              },
+              "year_built": {
+                "type": ["integer", "null"],
+                "description": "Year constructed"
+              },
+              "year_renovated": {
+                "type": ["integer", "null"],
+                "description": "Year of last major renovation if applicable"
+              },
+              "occupancy_rate": {
+                "type": ["number", "null"],
+                "description": "Occupancy rate as a percentage (0-100)",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": ["property_type"],
+            "additionalProperties": false
+          },
+          "distance_from_subject": {
+            "type": ["string", "null"],
+            "description": "Distance from the subject property (e.g., '0.5 miles', '2 blocks')"
+          },
+          "units_detail": {
+            "type": ["array", "null"],
+            "description": "Optional: List of unit types (include if data is available)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "unit_type": {
+                  "type": "string",
+                  "description": "Unit type (e.g., 'Studio', '1BR/1BA', '2BR/2BA')"
+                },
+                "square_feet": {
+                  "type": ["number", "null"],
+                  "description": "Square footage"
+                },
+                "rent": {
+                  "type": ["string", "null"],
+                  "description": "Rent as shown in document (e.g., '$1,500/month', '$18,000/year', '$2.50/sf/month')"
+                }
+              },
+              "required": ["unit_type"],
+              "additionalProperties": false
+            }
+          },
+          "notes": {
+            "type": ["string", "null"],
+            "description": "Optional: Any additional info (amenities, occupancy, distance, etc.)"
+          },
+          "source_document": {
+            "type": "string",
+            "description": "Filename of the source OM document"
+          }
+        },
+        "required": ["property_name", "full_address", "basic_info", "source_document"],
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "object",
+      "description": "Simple summary statistics for the extraction",
+      "properties": {
+        "total_properties": {
+          "type": "integer",
+          "description": "Total number of comparable properties extracted"
+        },
+        "documents_processed": {
+          "type": "array",
+          "description": "List of source document filenames processed",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["total_properties", "documents_processed"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["comparable_properties", "summary"],
+  "additionalProperties": false
+}

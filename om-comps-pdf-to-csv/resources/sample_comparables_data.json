@@ -1,0 +1,102 @@
+{
+  "comparable_properties": [
+    {
+      "property_name": "Riverfront Apartments",
+      "full_address": "123 River Street, Austin, TX 78701",
+      "basic_info": {
+        "property_type": "Multifamily",
+        "year_built": 2019,
+        "total_units": 180,
+        "total_square_feet": 165000
+      },
+      "units_detail": [
+        {
+          "unit_type": "Studio",
+          "rent": "$1,200/month",
+          "square_feet": 550
+        },
+        {
+          "unit_type": "1BR/1BA",
+          "rent": "$1,450/month",
+          "square_feet": 725
+        },
+        {
+          "unit_type": "2BR/2BA",
+          "rent": "$1,950/month",
+          "square_feet": 1050
+        }
+      ],
+      "notes": "Amenities: Pool, Fitness Center, Pet Friendly. Occupancy: 95%. Distance from subject: 1.2 miles. Avg Rent/SF: $1.85",
+      "source_document": "Example_OM_Property_A.pdf"
+    },
+    {
+      "property_name": "Downtown Lofts",
+      "full_address": "456 Main Avenue, Austin, TX 78702",
+      "basic_info": {
+        "property_type": "Multifamily",
+        "year_built": 2021,
+        "total_units": 120,
+        "total_square_feet": 95000,
+        "occupancy_rate": 92
+      },
+      "distance_from_subject": "0.8 miles",
+      "units_detail": [
+        {
+          "unit_type": "Studio",
+          "rent": "$1,350/month",
+          "square_feet": 525
+        },
+        {
+          "unit_type": "1BR/1BA",
+          "rent": "$1,650/month",
+          "square_feet": 750
+        },
+        {
+          "unit_type": "2BR/2BA",
+          "rent": "$2,200/month",
+          "square_feet": 1100
+        }
+      ],
+      "notes": "Amenities: Rooftop Deck, Coworking Space, Parking Garage. Modern finishes throughout. Avg Rent/SF: $2.10",
+      "source_document": "Example_OM_Property_A.pdf"
+    },
+    {
+      "property_name": "Parkside Commons",
+      "full_address": "789 Park Boulevard, Austin, TX 78703",
+      "basic_info": {
+        "property_type": "Multifamily",
+        "year_built": 2018,
+        "year_renovated": 2023,
+        "total_units": 215,
+        "total_square_feet": 198000,
+        "occupancy_rate": 97
+      },
+      "distance_from_subject": "2.5 miles",
+      "units_detail": [
+        {
+          "unit_type": "1BR/1BA",
+          "rent": "$1,350/month",
+          "square_feet": 680
+        },
+        {
+          "unit_type": "2BR/2BA",
+          "rent": "$1,750/month",
+          "square_feet": 950
+        },
+        {
+          "unit_type": "3BR/2BA",
+          "rent": "$2,350/month",
+          "square_feet": 1250
+        }
+      ],
+      "notes": "Amenities: Pool, Tennis Courts, Dog Park, Clubhouse. Recently renovated units. Avg Rent/SF: $1.92",
+      "source_document": "Example_OM_Property_A.pdf"
+    }
+  ],
+  "summary": {
+    "total_properties": 3,
+    "documents_processed": [
+      "Example_OM_Property_A.pdf"
+    ]
+  }
+}

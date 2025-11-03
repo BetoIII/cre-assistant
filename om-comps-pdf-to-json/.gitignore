@@ -1,0 +1,19 @@
+# Output files
+output/comparables_data.json
+output/comp_sets/*.json
+
+# Preserve output directory structure
+!output/.gitkeep
+!output/comp_sets/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+
+# macOS
+.DS_Store
